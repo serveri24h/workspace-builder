@@ -1,6 +1,5 @@
 # Start a bash shell
 import subprocess
-import os
 
 def build_docker_file(builder_dir:str):
     proc = subprocess.Popen(
@@ -12,8 +11,9 @@ def build_docker_file(builder_dir:str):
     )
 
     # Send commands
-    proc.stdin.write(f"cd {builder_dir} && bash compile.sh\n")
+    proc.stdin.write(f"cd {builder_dir}/cli/local/sh && bash compile.sh\n")
     proc.stdin.flush()
 
     # Read output
     out, err = proc.communicate("exit\n")
+    print(err)

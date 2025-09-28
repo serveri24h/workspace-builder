@@ -19,3 +19,4 @@ def build_directory(project_dir:str, builder_dir:str):
 
     # Read output
     out, err = proc.communicate("exit\n")
+    print(err)

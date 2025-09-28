@@ -1,0 +1,18 @@
+services:
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    #ports:
+    #  - 8087:{PROJECT_SERVER_PORT}
+    volumes:
+      - ./server:/service
+    environment:
+      - DATABASE_HOST=database
+      - DATABASE_NAME=${PROJECT_DATABASE_NAME}
+      - DATABASE_USER=${PROJECT_DATABASE_USER}
+    secrets:
+      - DATABASE_SECRET
+    networks:
+      - subnetwork

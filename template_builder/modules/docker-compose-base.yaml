@@ -6,4 +6,4 @@ networks:
 
 secrets:
   DATABASE_SECRET:
-    file: ${PROJECT_PATH}/project/secrets/DATABASE_SECRET
+    file: ./local/secrets/DATABASE_SECRET

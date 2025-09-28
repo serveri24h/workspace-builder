@@ -2,14 +2,12 @@ services:
 
   database:
     image: 'postgres:latest'
-    ports:
-      - ${PROJECT_DATABASE_PORT}:5432
     environment:
       - POSTGRES_DB=${PROJECT_DATABASE_NAME}
-      - POSTGRESS_USER=${PROJECT_DATABASE_USER}
-      - POSTGRESS_SECRET_FILE=/run/secrets/DATABASE_SECRET
+      - POSTGRES_USERNAME=${PROJECT_DATABASE_USER}
+      - POSTGRES_PASSWORD_FILE=/run/secrets/DATABASE_SECRET
     volumes:
-      - ./local/db/db-data/:/var/lib/postgresql/data/
+      - ./local/db/db-data/:/var/lib/postgresql/
       - ./local/db/init.sql:/docker-entrypoint-initdb.d/init.sql
     secrets:
       - DATABASE_SECRET
