@@ -1,0 +1,9 @@
+
+networks:
+  subnetwork:
+    driver: bridge
+    name: ${PROJECT_NETWORK_NAME}
+
+secrets:
+  DATABASE_SECRET:
+    file: ${PROJECT_PATH}/project/secrets/DATABASE_SECRET

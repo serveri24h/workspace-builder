@@ -1,0 +1,31 @@
+services:
+
+  database:
+    image: 'postgres:latest'
+    ports:
+      - ${PROJECT_DATABASE_PORT}:5432
+    environment:
+      - POSTGRES_DB=${PROJECT_DATABASE_NAME}
+      - POSTGRESS_USER=${PROJECT_DATABASE_USER}
+      - POSTGRESS_SECRET_FILE=/run/secrets/DATABASE_SECRET
+    volumes:
+      - ./local/db/db-data/:/var/lib/postgresql/data/
+      - ./local/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    secrets:
+      - DATABASE_SECRET
+    networks:
+      - subnetwork
+
+  
+  pgadmin:
+    image: dpage/pgadmin4
+    ports:
+      - 15433:80
+    environment:
+      - .env
+    depends_on:
+      - database
+    volumes:
+      - ./local/db/pgadmin-data/:/var/lib/pgadmin/
+    networks:
+      - subnetwork
